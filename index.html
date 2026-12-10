@@ -13,9 +13,14 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* шрифт Onest лежить поруч із сайтом: без запиту до Google, завантажується разом зі сторінкою (Ляна, 10.12) */
+@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/onest-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Caveat';font-style:normal;font-display:swap;font-weight:500 600;src:url(fonts/caveat-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Caveat';font-style:normal;font-display:swap;font-weight:500 600;src:url(fonts/caveat-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{
   --bg:#F6F5F1;--surface:#FFFFFF;--surface-muted:#EDEBE5;--ink:#15171C;--ink-muted:#5A5D66;--on-ink:#FFFFFF;
@@ -1525,7 +1530,7 @@ const SV={
    <line x1="30" y1="200" x2="30" y2="170" stroke="#E07B00" stroke-width="2" stroke-dasharray="3 3"/><text x="36" y="188" font-size="12" fill="#E07B00" font-weight="700">1 м</text>
    <text x="8" y="18" font-size="13" fill="currentColor" font-weight="700">${years} ${years===1?"рік":years>=2&&years<=4?"роки":"років"}</text></svg>`},
  roads:(ring,hl,seen,bare)=>{const live=!!seen;seen=seen||new Set();const w=k=>hl===k?6:4,op=k=>hl&&hl!==k?.5:1,X=114,F=133;
-   const hs=(k,x,y)=>live?`<g class=bhs data-k=${k} role=button aria-label="${k==="ks"?"Синя стрілка":"Помаранчева стрілка"}"><rect x="${x-9}" y="60" width="18" height="140" fill="transparent"/>${seen.has(k)?"":`<circle class=pl cx="${x}" cy="${y}" r="10"/><circle cx="${x}" cy="${y}" r="4.5" fill="#FFE14D" stroke="#15171C" stroke-width="1.5"/>`}</g>`:"";
+   const hs=(k,x,y)=>live?`<g class=bhs data-k=${k} role=button aria-label="${k==="ks"?"Синя стрілка":"Помаранчева стрілка"}"><!-- ширша зона торкання (тест 10.12) --><rect x="${k==="ks"?x-26:x-9.5}" y="56" width="35.5" height="148" fill="transparent"/>${seen.has(k)?"":`<circle class=pl cx="${x}" cy="${y}" r="10"/><circle cx="${x}" cy="${y}" r="4.5" fill="#FFE14D" stroke="#15171C" stroke-width="1.5"/>`}</g>`:"";
    return`<svg viewBox="0 0 240 230" class=bsvg><rect x="0" y="150" width="240" height="80" fill="#E9DCC6"/>
    <rect x="100" y="40" width="40" height="112" fill="#D9B98C"/><rect x="95" y="40" width="7" height="112" fill="#6B4423"/><rect x="138" y="40" width="7" height="112" fill="#6B4423"/>
    <ellipse cx="120" cy="40" rx="70" ry="34" fill="#4FA35E"/>
@@ -3809,6 +3814,18 @@ async function cardsPNG(title,pic,items){const W=1080,P=56,c=document.createElem
 /* вузькі телефони (320 px): картки не виходять за екран; підпис «Що на малюнку» не дрібніший за 12 px (тест 10.12) */
 .b14 .peag .pb{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .b14 .rowscap{font-size:12px}
+
+/* збільшення фото (Ляна, 10.12) */
+.zw{position:relative;display:inline-block;max-width:100%;vertical-align:top}
+.zw>img{display:block;cursor:zoom-in}
+.zb{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(21,23,28,.72);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.zb svg{width:18px;height:18px}
+.zoomv{position:fixed;inset:0;z-index:100;background:rgba(10,11,14,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px}
+.zoomv .zs{max-width:100%;max-height:calc(100% - 40px);overflow:auto;touch-action:pinch-zoom pan-x pan-y;-webkit-overflow-scrolling:touch}
+.zoomv img{display:block;width:min(100vw - 24px,900px);height:auto;background:#fff;border-radius:10px;cursor:zoom-in}
+.zoomv.z2 img{width:min(200vw,1800px);cursor:zoom-out}
+.zoomv .zx{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:44px;padding:0}
+.zoomv .zh{color:#C9CBD1;font-size:13px;margin-top:10px;text-align:center}
 </style>`)})();
 RUN.adapt=(body,next,done,st)=>{const T=[["Квітки й плоди","Насамперед — <b>квітки, плоди й насіння</b>."],["Тканини й органи","Досконала будова дає <b>переваги в конкуренції</b> з іншими рослинами."],["Запилення","Ефективне, <b>передовсім комахами</b>."],["Плоди й насіння","Поширюються <b>різними способами</b>."],["Вегетативно","Швидко розмножуються <b>частинами рослини</b>."],["Видозміни","Корінь, пагін і листок здатні видозмінюватися й пристосовуватися до наймінливіших умов."]],seen=new Set();
   body.innerHTML=`${head(st.h)}<div class=bread><p>Покритонасінних, або квіткових, рослин — <b>понад 290 тис. видів</b>. Це найпоширеніші рослини. Що допомагає їм бути такими успішними? Відкрий кожну картку.</p></div>${chips(["vydy","pryst","pryst2"])}
@@ -4048,6 +4065,39 @@ return async function(dir){await bioData();mergeSrc();ST=ld();preload();vHome(di
 /* §13: після торкання докручуємо рівно настільки, щоб відкрите пояснення було видно між верхом і нижньою кнопкою — як у «Листкорозміщенні» (Ляна, 10.12) */
 function bioShow(el){if(!el)return;const sc=el.closest(".scroll");if(!sc)return;const scr=el.closest(".screen"),ft=scr&&scr.querySelector(".foot");const fb=ft?ft.getBoundingClientRect().top:innerHeight;const tp=sc.getBoundingClientRect().top+8;const r=el.getBoundingClientRect();let d=0;if(r.bottom>fb-8)d=r.bottom-(fb-8);if(r.top-d<tp)d=r.top-tp;if(Math.abs(d)>2)sc.scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".bkind,.bkinds button,svg [data-k],.hsv [data-k]");if(!t||t.closest(".b14"))return;setTimeout(()=>{const s=document.querySelector(".screen:last-child");const on=s&&(s.querySelector(".bkind.on")||s.querySelector(".bkind:last-of-type.seen"));bioShow(on)},60)});
+
+/* Кнопка «Назад» телефона чи браузера веде на попередній екран Тями, а не з сайту (Ляна, 10.12):
+   поки дитина не на списку параграфів, в історії лежить один запасний запис; натискання «Назад» забирає його,
+   а ми робимо те саме, що й кнопка «‹» чи «×» на екрані, і кладемо запис знову. */
+(()=>{let skip=false;
+ const cur=()=>document.querySelector("#app .screen:last-child")||document.querySelector(".screen:last-child");
+ const isHome=()=>{const c=cur();return !c||!!c.querySelector("#bio")};
+ const vis=e=>e&&e.offsetParent!==null&&!e.disabled&&getComputedStyle(e).visibility!=="hidden";
+ const sync=()=>{try{if(!isHome()){if(!(history.state&&history.state.tyama))history.pushState({tyama:1},"")}else if(history.state&&history.state.tyama){skip=true;history.back()}}catch(e){}};
+ addEventListener("popstate",()=>{if(skip){skip=false;return}
+  const zv=document.querySelector(".zoomv");if(zv){zv.remove();sync();return}
+  const pop=document.querySelector(".glpop");if(pop){pop.remove();sync();return}
+  const ov=document.querySelector(".allscr");if(ov){const x=ov.querySelector("#ax,[aria-label=\"Закрити\"]");x?x.click():ov.remove();setTimeout(sync,50);return}
+  const sh=document.querySelector(".sheet");if(sh){const x=sh.querySelector("[data-close]");x?x.click():sh.remove();setTimeout(sync,50);return}
+  const c=cur();if(!c)return;
+  const b=[c.querySelector("#pv"),c.querySelector("#bk"),c.querySelector("#x")].find(vis);
+  if(b)b.click();setTimeout(sync,80)});
+ document.addEventListener("click",()=>setTimeout(sync,80),true);
+ new MutationObserver(()=>setTimeout(sync,80)).observe(document.getElementById("app")||document.body,{childList:true});
+ setTimeout(sync,300)})();
+
+/* Збільшити фото: на фото з дрібними підписами чи деталями (природний розмір помітно більший за показаний) — значок лупи; торкання відкриває фото на весь екран, повторне — ще вдвічі ближче (Ляна, 10.12) */
+(()=>{const ZI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>';
+ const ok=img=>!img.closest("button,a,.tapme,.hsimg:not(.xbig),.pht,.xth,.seein,.bpi,.glpop,.zw,.zoomv,.allscr,.top,.sbtns")&&img.clientWidth>40;
+ const tag=img=>{if(img.dataset.zm)return;if(!img.complete||!img.naturalWidth){img.addEventListener("load",()=>tag(img),{once:true});return}
+   if(!img.clientWidth)return;img.dataset.zm=1;if(!ok(img))return;if(img.naturalWidth<img.clientWidth*1.2&&img.naturalHeight<img.clientHeight*1.2)return;
+   const w=document.createElement("span");w.className="zw";img.parentNode.insertBefore(w,img);w.appendChild(img);
+   const b=document.createElement("button");b.className="zb";b.type="button";b.setAttribute("aria-label","Збільшити фото");b.innerHTML=ZI;w.appendChild(b);
+   const open=e=>{e.preventDefault();e.stopPropagation();const v=document.createElement("div");v.className="zoomv";v.innerHTML=`<button class=zx type=button aria-label="Закрити">×</button><div class=zs><img src="${img.currentSrc||img.src}" alt="${(img.alt||"").replace(/"/g,"&quot;")}"></div><p class=zh>Торкнись фото, щоб наблизити ще. Можна розвести двома пальцями.</p>`;
+     const zi=v.querySelector("img");zi.onclick=ev=>{ev.stopPropagation();const z=v.classList.toggle("z2");v.querySelector(".zh").textContent=z?"Торкнись фото, щоб віддалити.":"Торкнись фото, щоб наблизити ще. Можна розвести двома пальцями."};v.querySelector(".zx").onclick=()=>v.remove();v.onclick=ev=>{if(ev.target===v)v.remove()};document.body.appendChild(v)};
+   b.onclick=open;img.addEventListener("click",open)};
+ const scan=()=>document.querySelectorAll(".screen .scroll img:not([data-zm])").forEach(tag);
+ let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,120)}).observe(document.getElementById("app")||document.body,{childList:true,subtree:true});setTimeout(scan,500);document.addEventListener("click",()=>setTimeout(scan,250),true)})();
 </script>
 </body>
 </html>
