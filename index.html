@@ -8,6 +8,11 @@
 <meta property="og:title" content="Біологія. 7 клас">
 <meta property="og:description" content="Тяма: біологія, 7 клас. §13 Тканини рослин і корінь, §14 Брунька, пагін і листок, §15 Квітка та плід, §16 Суцвіття, запилення й запліднення.">
 <meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://designby-lyana.github.io/tyama-biology7/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -490,7 +495,7 @@ textarea:focus,input[type=text]:focus{border-color:var(--ink)}
 .b14 .phgrid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:100%;align-items:center}.b14 .pht{display:block;padding:0;border:0;background:none;border-radius:12px;overflow:hidden}.b14 .pht img,.b14 .pht svg{display:block;width:100%;height:min(150px,20vh);object-fit:contain;background:#fff;border-radius:12px}
 .b14 .bfc.cur{box-shadow:0 0 0 3px #15171C}.b14 .tcap{font-weight:700;text-align:center;margin:2px 0 6px}
 .b14 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.b14 .fcell{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 10px;text-align:center;font:inherit;color:inherit}.b14 .fim{width:100%;height:min(110px,14vh);overflow:hidden}.b14 .fcell .fim img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border:0;border-radius:8px}.b14 .fcell b{font-size:16px;line-height:20px}.b14 .fd{font-size:14px;line-height:18px}.b14 .fnames{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.b14 .fn{flex:0 0 auto;width:auto;padding:10px 14px;font-size:16px;min-height:44px}.b14 .fn.sel{background:var(--marker);border-color:#15171C;box-shadow:0 0 0 2px #15171C}.b14 .fn.done{opacity:.35}.b14 .fph .fl{color:#A3A7AE}.b14 .fph.ok{border:2px solid #15171C}.b14 .fph.ok .fl{color:#15171C}.b14 .fph.no{animation:fshake .3s}@keyframes fshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){.b14 .fph.no{animation:none}}
-.b14 .peag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.b14 .peag .pb{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;min-height:118px;text-align:left;padding:12px 14px}.b14 .peag .pc{font-size:22px;line-height:28px;font-weight:700;border:0;background:none;padding:0;min-width:0;width:auto;height:auto;box-shadow:none;border-radius:0}.b14 .peag .pt{font-size:15px;line-height:20px;font-weight:400;visibility:hidden}.b14 .peag .pb.open .pt{visibility:visible}
+.b14 .peag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}.b14 .peag .pb{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;min-height:118px;text-align:left;padding:12px 14px}.b14 .peag .pc{font-size:22px;line-height:28px;font-weight:700;border:0;background:none;padding:0;min-width:0;width:auto;height:auto;box-shadow:none;border-radius:0}.b14 .peag .pt{font-size:15px;line-height:20px;font-weight:400;visibility:hidden}.b14 .peag .pb.open .pt{visibility:visible}
 @keyframes hp{0%{box-shadow:0 0 0 0 rgba(255,225,77,.8)}100%{box-shadow:0 0 0 14px rgba(255,225,77,0)}}
 .b14 .xrows{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .b14 .xr{border:1.5px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
@@ -2615,7 +2620,7 @@ function vRecallAll(){/* вхід «все зрозумів(ла)»: 3 пита�
 /* ---------- екран теми ---------- */
 /* у тямках для вчительки біології — лише матеріал: без вибору входу й мети, одразу частини (Ляна, 30.11; входи й мета — для застосунку) */
 function vHome(dir){if(ST.entry!=="missed"||ST.goal){ST.entry="missed";ST.goal=null;save()}const back=()=>TEACH()?vBioTeacher("back"):vTaras("back");
-  const pDone=p=>!!ST.done[p.id],cur=PARTS.findIndex(p=>!pDone(p));
+  /* «Продовжити» веде туди, де дитина зупинилась, навіть якщо вона почала не з першої частини (тест 10.12) */const pDone=p=>!!ST.done[p.id],c0=PARTS.findIndex(p=>!pDone(p)&&ST.pos[p.id]!=null),cur=c0>=0?c0:PARTS.findIndex(p=>!pDone(p));
   const el=h(`<div class=screen><div class=top><button class=icon-btn id=bk aria-label="Назад">${I.back}</button><span class="small muted">Біологія 7</span><span style="width:44px"></span></div><div class=scroll>
    <div class="label bio-subj">§14. Брунька, пагін і листок. Видозміни</div><div class=gap-2></div>
    <div class=h1 style="font-size:26px;line-height:32px">Від бруньки до картоплі</div>
@@ -3306,7 +3311,7 @@ function vRecallAll(){/* вхід «все зрозумів(ла)»: 3 пита�
 /* ---------- екран теми ---------- */
 /* у тямках для вчительки біології — лише матеріал: без вибору входу й мети, одразу частини (Ляна, 30.11; входи й мета — для застосунку) */
 function vHome(dir){if(ST.entry!=="missed"||ST.goal){ST.entry="missed";ST.goal=null;save()}const back=()=>TEACH()?vBioTeacher("back"):vTaras("back");
-  const pDone=p=>!!ST.done[p.id],cur=PARTS.findIndex(p=>!pDone(p));
+  /* «Продовжити» веде туди, де дитина зупинилась, навіть якщо вона почала не з першої частини (тест 10.12) */const pDone=p=>!!ST.done[p.id],c0=PARTS.findIndex(p=>!pDone(p)&&ST.pos[p.id]!=null),cur=c0>=0?c0:PARTS.findIndex(p=>!pDone(p));
   const el=h(`<div class=screen><div class=top><button class=icon-btn id=bk aria-label="Назад">${I.back}</button><span class="small muted">Біологія 7</span><span style="width:44px"></span></div><div class=scroll>
    <div class="label bio-subj">§15. Квітка та плід. Значення в екосистемах</div><div class=gap-2></div>
    <div class=h1 style="font-size:26px;line-height:32px">Від квітки до плоду</div>
@@ -3800,6 +3805,10 @@ async function cardsPNG(title,pic,items){const W=1080,P=56,c=document.createElem
 
 /* під рядками дослідження — запас місця, щоб екран міг докрутити відкрите пояснення над нижню кнопку навіть в останньому рядку (Ляна, 10.12) */
 .b14 .xrows+#aft{min-height:40vh}
+
+/* вузькі телефони (320 px): картки не виходять за екран; підпис «Що на малюнку» не дрібніший за 12 px (тест 10.12) */
+.b14 .peag .pb{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.b14 .rowscap{font-size:12px}
 </style>`)})();
 RUN.adapt=(body,next,done,st)=>{const T=[["Квітки й плоди","Насамперед — <b>квітки, плоди й насіння</b>."],["Тканини й органи","Досконала будова дає <b>переваги в конкуренції</b> з іншими рослинами."],["Запилення","Ефективне, <b>передовсім комахами</b>."],["Плоди й насіння","Поширюються <b>різними способами</b>."],["Вегетативно","Швидко розмножуються <b>частинами рослини</b>."],["Видозміни","Корінь, пагін і листок здатні видозмінюватися й пристосовуватися до наймінливіших умов."]],seen=new Set();
   body.innerHTML=`${head(st.h)}<div class=bread><p>Покритонасінних, або квіткових, рослин — <b>понад 290 тис. видів</b>. Це найпоширеніші рослини. Що допомагає їм бути такими успішними? Відкрий кожну картку.</p></div>${chips(["vydy","pryst","pryst2"])}
@@ -3947,7 +3956,7 @@ function vRecallAll(){/* вхід «все зрозумів(ла)»: 3 пита�
 /* ---------- екран теми ---------- */
 /* у тямках для вчительки біології — лише матеріал: без вибору входу й мети, одразу частини (Ляна, 30.11; входи й мета — для застосунку) */
 function vHome(dir){if(ST.entry!=="missed"||ST.goal){ST.entry="missed";ST.goal=null;save()}const back=()=>TEACH()?vBioTeacher("back"):vTaras("back");
-  const pDone=p=>!!ST.done[p.id],cur=PARTS.findIndex(p=>!pDone(p));
+  /* «Продовжити» веде туди, де дитина зупинилась, навіть якщо вона почала не з першої частини (тест 10.12) */const pDone=p=>!!ST.done[p.id],c0=PARTS.findIndex(p=>!pDone(p)&&ST.pos[p.id]!=null),cur=c0>=0?c0:PARTS.findIndex(p=>!pDone(p));
   const el=h(`<div class=screen><div class=top><button class=icon-btn id=bk aria-label="Назад">${I.back}</button><span class="small muted">Біологія 7</span><span style="width:44px"></span></div><div class=scroll>
    <div class="label bio-subj">§16. Суцвіття, запилення й запліднення</div><div class=gap-2></div>
    <div class=h1 style="font-size:26px;line-height:32px">Від квітки до насінини</div>
