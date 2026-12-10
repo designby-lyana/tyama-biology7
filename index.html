@@ -3780,6 +3780,22 @@ async function cardsPNG(title,pic,items){const W=1080,P=56,c=document.createElem
 .b14 .mi16{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:4px 14px 0 0;vertical-align:top;font-size:15px}.b14 .mo16{display:flex;align-items:center;gap:12px;text-align:left}.mo16 img{height:56px;width:auto;flex:none;background:#fff;border-radius:6px}
 .mi16 img{height:96px;width:auto;display:block;background:#fff;border-radius:8px}
 .b14 .ad16{grid-template-columns:1fr 1fr}.b14 .ad16 .pb{min-height:104px}.b14 .ad16 .pc{font-size:17px;line-height:22px}
+
+/* «Згадай…»: фото рівно 64×64 у будь-якій темі; натиснута кнопка — темний текст на жовтому (Ляна, 10.12) */
+.b14 .seein .seec img,.seein .seec img{width:64px;height:64px;max-width:64px;flex:none}
+.seeb.on,.b14 .seeb.on{color:#15171C}
+
+/* темна тема: спливні пояснення термінів і панель «Згадай…» — реверс кольорів, щоб не було темного на темному (Ляна, 10.12) */
+@media (prefers-color-scheme:dark){
+ body .b14 .glpop{background:#F3F2EE;color:#15171C;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+ body .b14 .glpop .glh b{color:#15171C}
+ body .b14 .glpop .glh span{color:#5B5E66}
+ body .b14 .glpop .glx{color:#15171C}
+ body .b14 .gl i{background:#FFE14D;color:#15171C}
+ body .b14 b .gl i,body .b14 .kw .gl i{background:#15171C;color:#FFE14D}
+ body .b14 .seein,body .seein{background:var(--surface);color:var(--ink)}
+ body .seec.seehl{background:#3A3412}
+}
 </style>`)})();
 RUN.adapt=(body,next,done,st)=>{const T=[["Квітки й плоди","Насамперед — <b>квітки, плоди й насіння</b>."],["Тканини й органи","Досконала будова дає <b>переваги в конкуренції</b> з іншими рослинами."],["Запилення","Ефективне, <b>передовсім комахами</b>."],["Плоди й насіння","Поширюються <b>різними способами</b>."],["Вегетативно","Швидко розмножуються <b>частинами рослини</b>."],["Видозміни","Корінь, пагін і листок здатні видозмінюватися й пристосовуватися до наймінливіших умов."]],seen=new Set();
   body.innerHTML=`${head(st.h)}<div class=bread><p>Покритонасінних, або квіткових, рослин — <b>понад 290 тис. видів</b>. Це найпоширеніші рослини. Що допомагає їм бути такими успішними? Відкрий кожну картку.</p></div>${chips(["vydy","pryst","pryst2"])}
